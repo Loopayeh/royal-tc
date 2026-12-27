@@ -3665,3 +3665,25 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .manifesto__photo { transform: none !important; will-change: auto; }
 }
+
+/* ==========================================================================
+   V4 — CONTRAST, READABILITY & MOBILE TAP-TARGET POLISH
+   ========================================================================== */
+/* Halls & Contact sit on dark / photo backgrounds but do not carry .section--dark,
+   so their lead paragraphs were inheriting the dark-on-paper ink colour. */
+.section--halls .section-head__lead { color: var(--muted-dark); }
+.contact .section-head__lead { color: #d2cbc0; text-shadow: 0 1px 16px rgba(0, 0, 0, .7); }
+.contact .start-step__body strong { text-shadow: 0 1px 12px rgba(0, 0, 0, .6); }
+.contact .start-step__body span { color: #c8c0b4; text-shadow: 0 1px 10px rgba(0, 0, 0, .6); }
+.contact .start-step__num { text-shadow: 0 1px 14px rgba(0, 0, 0, .65); }
+
+/* Slightly stronger treatment for the hero mini image + footer logo on retina */
+.brand__logo { object-fit: contain; }
+
+@media (max-width: 767px) {
+  /* Comfortable tap targets in the footer & schedule links */
+  .site-footer__col a { padding: 10px 0; }
+  .site-footer__contact .site-footer__phone { padding-bottom: 10px; }
+  .link-arrow--sm { min-height: 44px; align-items: center; }
+  .text-link { padding-block: 4px; }
+}
