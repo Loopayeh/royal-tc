@@ -826,9 +826,11 @@
         });
         tl.fromTo('.manifesto__bg-word', { xPercent: -6 }, { xPercent: 6, ease: 'none', duration: 1 }, 0)
           .fromTo('.manifesto__glow', { scale: 0.55, opacity: 0.45 }, { scale: 1.15, opacity: 1, ease: 'none', duration: 1 }, 0)
+          .fromTo('.manifesto__photo', { scale: 1.12, yPercent: -2.5 }, { scale: 1.02, yPercent: 2.5, ease: 'none', duration: 1 }, 0)
           .to(manifestoWords, { opacity: 1, stagger: 0.26, duration: 0.35, ease: 'none' }, 0.02);
         return function () {
           gsap.set(manifestoWords, { clearProps: 'opacity' });
+          gsap.set('.manifesto__photo', { clearProps: 'transform' });
         };
       });
     }

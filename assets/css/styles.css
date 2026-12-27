@@ -3567,3 +3567,101 @@ html:has(dialog[open]) { overflow: hidden; }
   .explorer__visual[data-tone="paper"] .explorer__ghost { font-size: clamp(1.15rem, 4.5vw, 1.5rem); top: 43px; left: 12px; max-width: 86%; }
   .explorer__visual[data-tone="paper"] .explorer__reformer-frame { top: 58%; width: 22%; max-width: 88px; }
 }
+
+/* ==========================================================================
+   V3 — REAL ARCHIVE PHOTOS AS FULL-BLEED BACKDROPS BEHIND TEXT
+   Manifesto → wide view of the two-storey hall (2017)
+   Contact → wide view of the main hall (2017, archive)
+   ========================================================================== */
+.manifesto__photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image: url("../img/site/manifesto-hall-1920.webp");
+  background-size: cover;
+  background-position: center 42%;
+  background-repeat: no-repeat;
+  opacity: .85;
+  filter: saturate(.9) contrast(1.06) brightness(1.04);
+  transform-origin: center;
+  will-change: transform;
+  pointer-events: none;
+}
+.manifesto__bg::before {
+  z-index: 2;
+  background:
+    radial-gradient(ellipse 62% 58% at 50% 48%, rgba(7, 7, 8, .72) 0%, rgba(7, 7, 8, .38) 60%, rgba(7, 7, 8, .12) 100%),
+    linear-gradient(180deg, rgba(7, 7, 8, .92) 0%, rgba(9, 8, 8, .25) 22%, rgba(9, 8, 8, .22) 72%, rgba(7, 7, 8, .93) 100%);
+}
+.manifesto__glow { z-index: 1; }
+.manifesto__bg-word { z-index: 3; }
+.manifesto__text { text-shadow: 0 2px 26px rgba(0, 0, 0, .55); }
+
+.contact__bg {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: min(118vh, 1020px);
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.contact__bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../img/site/contact-hall-1920.webp");
+  background-size: cover;
+  background-position: center 40%;
+  background-repeat: no-repeat;
+  opacity: .58;
+  filter: saturate(.8) contrast(1.06) brightness(1.02);
+}
+.contact__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 65% at 66% 28%, rgba(8, 8, 10, .28), rgba(8, 8, 10, .8) 100%),
+    linear-gradient(180deg, rgba(8, 8, 10, .62) 0%, rgba(8, 8, 10, .2) 26%, rgba(8, 8, 10, .5) 68%, #08080a 100%);
+}
+
+/* Contact header reads over the photo — soften shadows for legibility */
+.contact .section-head .section-title { text-shadow: 0 2px 30px rgba(0, 0, 0, .55); }
+
+/* Tablet */
+@media (max-width: 991px) {
+  .manifesto__photo { opacity: .74; background-position: 55% 42%; }
+  .contact__bg { height: min(108vh, 940px); }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .manifesto__photo {
+    opacity: .82;
+    background-position: 56% 46%;
+    filter: saturate(.9) contrast(1.06) brightness(1.02);
+  }
+  .manifesto__bg::before {
+    background:
+      radial-gradient(ellipse 96% 58% at 50% 47%, rgba(7, 7, 8, .76) 0%, rgba(7, 7, 8, .46) 56%, rgba(7, 7, 8, .2) 100%),
+      linear-gradient(180deg, rgba(7, 7, 8, .9) 0%, rgba(8, 7, 8, .24) 24%, rgba(8, 7, 8, .28) 74%, rgba(7, 7, 8, .93) 100%);
+  }
+  .manifesto__text { text-shadow: 0 1px 18px rgba(0, 0, 0, .7); }
+
+  .contact__bg { height: 88vh; }
+  .contact__bg::before {
+    opacity: .52;
+    background-position: 60% 42%;
+  }
+  .contact__bg::after {
+    background:
+      radial-gradient(ellipse 96% 60% at 50% 38%, rgba(8, 8, 10, .55) 0%, rgba(8, 8, 10, .88) 100%),
+      linear-gradient(180deg, rgba(8, 8, 10, .74) 0%, rgba(8, 8, 10, .36) 28%, rgba(8, 8, 10, .64) 70%, #08080a 100%);
+  }
+  .contact .section-head .section-title { text-shadow: 0 1px 18px rgba(0, 0, 0, .65); }
+}
+
+/* Reduced motion: no photo zoom/parallax, photo stays as a still backdrop */
+@media (prefers-reduced-motion: reduce) {
+  .manifesto__photo { transform: none !important; will-change: auto; }
+}
