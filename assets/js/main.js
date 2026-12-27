@@ -458,6 +458,78 @@
   }, 'schedule tabs');
 
   /* ------------------------------------------------------------------------
+     PROGRAMS EXPLORER — hover / tap switches the live preview
+     ------------------------------------------------------------------------ */
+  safe(function () {
+    var explorer = $('[data-explorer]');
+    if (!explorer) return;
+    var tabs = $$('[data-explorer-tab]', explorer);
+    var slides = $$('[data-explorer-slide]', explorer);
+    var visual = $('[data-explorer-visual]', explorer);
+    var ghost = $('[data-explorer-ghost]', explorer);
+    var indexEl = $('[data-explorer-index]', explorer);
+    var captionEl = $('[data-explorer-caption]', explorer);
+    var current = 0;
+
+    function pad2(n) { return n < 10 ? '0' + n : String(n); }
+
+    function activate(i) {
+      if (i === current || i < 0 || i >= tabs.length) return;
+      current = i;
+      var tab = tabs[i];
+      tabs.forEach(function (t, idx) {
+        var on = idx === i;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      slides.forEach(function (s, idx) { s.classList.toggle('is-active', idx === i); });
+      if (visual) visual.setAttribute('data-tone', tab.getAttribute('data-tone') || 'gold');
+
+      var ghostText = tab.hasAttribute('data-ghost') ? tab.getAttribute('data-ghost') : (tab.getAttribute('data-en') || '');
+      if (ghost) {
+        ghost.textContent = ghostText;
+        if (hasGSAP && !reduceMotion) {
+          window.gsap.fromTo(ghost, { y: 14, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, ease: 'power3.out', overwrite: true });
+        }
+      }
+      if (indexEl) {
+        indexEl.textContent = pad2(i + 1);
+        if (hasGSAP && !reduceMotion) {
+          window.gsap.fromTo(indexEl, { y: 8, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, ease: 'power2.out', overwrite: true });
+        }
+      }
+      if (captionEl) {
+        captionEl.textContent = tab.getAttribute('data-caption') || '';
+        if (hasGSAP && !reduceMotion) {
+          window.gsap.fromTo(captionEl, { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: 'power3.out', overwrite: true });
+        }
+      }
+    }
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener('pointerenter', function (e) {
+        if (e.pointerType === 'touch') return;
+        activate(i);
+      });
+      tab.addEventListener('focus', function () { activate(i); });
+      tab.addEventListener('click', function () { activate(i); });
+    });
+
+    // Warm the remaining preview images once the section is approached
+    if ('IntersectionObserver' in window) {
+      var warm = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) {
+          $$('img', explorer).forEach(function (im) { var pre = new Image(); pre.src = im.getAttribute('src'); });
+          warm.disconnect();
+        }
+      }, { rootMargin: '300px 0px' });
+      warm.observe(explorer);
+    }
+
+    if (visual && tabs[0]) visual.setAttribute('data-tone', tabs[0].getAttribute('data-tone') || 'gold');
+  }, 'programs explorer');
+
+  /* ------------------------------------------------------------------------
      SPOTLIGHT HOVER + MAGNETIC BUTTONS + SEAL TILT
      ------------------------------------------------------------------------ */
   safe(function () {
@@ -790,6 +862,18 @@
         y: -24, ease: 'none',
         scrollTrigger: { trigger: '.about__media', start: 'top bottom', end: 'bottom top', scrub: 1 }
       });
+    }
+
+    // 8) Oversized footer wordmark reveal (editorial close)
+    var footerBig = $('.site-footer__big span');
+    if (footerBig) {
+      gsap.fromTo(footerBig,
+        { yPercent: 34, autoAlpha: 0 },
+        {
+          yPercent: 0, autoAlpha: 1, duration: 1.35, ease: 'power4.out',
+          scrollTrigger: { trigger: '.site-footer__big', start: 'top 97%', once: true }
+        }
+      );
     }
 
     window.addEventListener('load', function () { window.ScrollTrigger.refresh(); });
